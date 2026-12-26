@@ -1,5 +1,5 @@
 # 1. Билд-образ: golang на базе Debian
-FROM golang:1.23.1 AS builder
+FROM golang:1.26 AS builder
 
 RUN apt-get update && apt-get install -y gcc g++ make libwebp-dev
 
