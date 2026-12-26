@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import "./Weather.css";
 
-const API_KEY_WEATHER = 'd8da04f2fbeae7b5378ae6e65264ae5b';
+const API_KEY_WEATHER = import.meta.env.VITE_WEATHER_API_KEY;
 
 const weatherImages = {
     '01d': 'clear_day.svg',
@@ -51,6 +51,12 @@ export default function Weather() {
     const [error, setError] = useState(null);
 
     useEffect(() => {
+        if (!API_KEY_WEATHER) {
+            setError('Не задан ключ API погоды (VITE_WEATHER_API_KEY)');
+            setLoading(false);
+            return;
+        }
+
         const fetchWeatherData = async () => {
             try {
                 const response = await fetch(`https://api.openweathermap.org/data/2.5/weather?q=Москва&units=metric&lang=ru&appid=${API_KEY_WEATHER}`);

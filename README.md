@@ -1,69 +1,52 @@
 # Offliner
 
-![GitHub Logo](https://github.com/user-attachments/assets/e793e28a-3351-4605-9a29-47e11d726b4b)
+![Offliner](https://github.com/user-attachments/assets/e793e28a-3351-4605-9a29-47e11d726b4b)
 
-It's not a commercial project.
+Учебный некоммерческий проект — онлайн-каталог компьютерных комплектующих.
 
-Frontend is made by [usagi.](https://github.com/usagi-dead)
+- Фронтенд: [usagi-dead](https://github.com/usagi-dead)
+- Бэкенд: [shailuishai](https://github.com/shailuishai)
+- Макет: [Figma](https://www.figma.com/design/uphs47zeE4f9aRiy2vWNT2/Offliner?node-id=0-1&t=EPzOXTi8MTe644zu-1)
 
-Backend is made by [shailuishai](https://github.com/shailuishai)
+## Стек
 
-View layout at [Figma](https://www.figma.com/design/uphs47zeE4f9aRiy2vWNT2/Offliner?node-id=0-1&t=EPzOXTi8MTe644zu-1)
+- **Frontend:** React, Vite, React Router, CSS
+- **Backend:** Go, Chi, PostgreSQL, Redis, S3, Swagger, Docker
 
-##
+## Что уже есть
 
-#### Stack:
+На фронтенде сделаны главная страница (навигация, виджет погоды, блок скидок, категории), каталог с пагинацией, страница товара с характеристиками, избранное и поиск. Данные пока берутся локально из `client/src/data.js`.
 
-- [ReactJS](https://react.dev/)
-- [ViteJS](https://vitejs.dev/)
-- CSS
+В папке `server/` лежит Go-бэкенд с авторизацией (JWT и OAuth), подтверждением почты, профилем пользователя и Swagger-документацией.
 
-**Offliner** is an online catalog of PC components. Developed in **ReactJS** with future implementation of **Go** for backend. 
+## Локальный запуск
 
-The project is at an early stage of development and is needed to learn **ReactJS**. 
+### Фронтенд
 
-#### Implemented pages:
-- Home, containing:
-  - Header with navigation
-  - Weather information
-  - Discount items
-  - Store Assortment 
-  - Footer with links to social networks
-- Product page containing:
-  - Product cards
-  - Pagination
-- Product page containing:
-  - Characteristics
-  - Picture 
-  - Cost
-  - Add to Wishlist and Cart buttons
-- Desired page containing:
-  - Product Cards
-  - Pagination
-- Product Search
-
-It is planned to create a database to store information about products and users for their registration, create a profile, add the remaining product categories and filter them, create a shopping cart with order processing.
-
-## Local Developing
-
-1. Go to the client folder:
+1. Перейдите в папку клиента и скопируйте пример переменных окружения:
    ```bash
-   cd clinet
+   cd client
+   cp .env.example .env
    ```
-   
-2. Download all the necessary packages:
+   Для работы виджета погоды укажите свой ключ OpenWeatherMap в `VITE_WEATHER_API_KEY`.
+
+2. Установите зависимости и запустите dev-сервер:
    ```bash
    npm install
-   ```
-   
-3. Fix the problems:
-   ```bash
-   npm audit fix
-   ```
-   
-4. Start the local server:
-   ```bash
    npm run dev
    ```
 
-5. To open website click Ctrl+LMB on link
+### Бэкенд
+
+1. Перейдите в папку сервера и создайте `.env` на основе `.env.example`:
+   ```bash
+   cd server
+   cp .env.example .env
+   ```
+
+2. Запустите сервисы через Docker Compose:
+   ```bash
+   docker compose up --build
+   ```
+
+После запуска Swagger будет доступен по адресу `http://localhost:8080/swagger/index.html#/`.
